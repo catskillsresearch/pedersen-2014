@@ -1,0 +1,10 @@
+module
+
+public import ComparativeExpectations.Basic
+public import ComparativeExpectations.DeFinetti
+public import ComparativeExpectations.Previsions
+public import ComparativeExpectations.Expectations
+public import ComparativeExpectations.Fundamental
+public import ComparativeExpectations.Representation
+
+@[expose] public section
