@@ -19,7 +19,7 @@ variable {Ω : Type u}
 /-- **Lemma 5.1** (Suzumura consistency, p. 839):
 If `(X, ≿)` is a `K`-linear coherent system of comparative expectations and `g_0 ≿ g_1 ≿ … ≿ g_n = g_0`
 in `X`, then `g_i ≈ g_{i+1}` for every `i < n`. -/
-lemma lemma_5_1 {K : Subfield ℝ} {X : Set (Ω → ℝ)} {R : (Ω → ℝ) → (Ω → ℝ) → Prop}
+theorem lemma_5_1 {K : Subfield ℝ} {X : Set (Ω → ℝ)} {R : (Ω → ℝ) → (Ω → ℝ) → Prop}
     (hcoh : IsKLinearCoherentSystem K X R)
     {n : ℕ} (hn : 0 < n) (g : Fin (n + 1) → Ω → ℝ)
     (hgX : ∀ i : Fin (n + 1), g i ∈ X)
