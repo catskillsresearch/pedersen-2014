@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Comparative Expectations (Pedersen, Studia Logica 2014) in Lean 4"
+  description: >-
+    A Lean 4 / Mathlib formalization of Arthur Paul Pedersen, "Comparative
+    Expectations", Studia Logica 102 (2014), 811-848 (DOI
+    10.1007/s11225-013-9539-7). The paper gives a qualitative criterion of
+    coherence for comparative judgments between gambles and proves qualitative
+    analogues of de Finetti's results on coherent prevision. Compared results
+    (17): Fact 2.2, Fact 2.3 (i)(a), (i)(b) and (ii), Example 2.5, Proposition
+    3.1, Theorem 3.3 (1)-(3), Proposition 3.4, Proposition 4.3, Lemma 5.1,
+    Theorem 5.2, Theorem 5.3, Corollary 5.4, Proposition 5.5 and Theorem 6.2
+    (numerical representation, I iff II iff III). The ComparativeExpectations
+    library and all compared Solution theorems are sorry-free and declare no
+    Lean axiom; all depend only on propext, Classical.choice and Quot.sound.
+    The only sorry proofs are the seventeen statement stubs in Challenge.lean.
+  authors:
+    - "Lars Warren Ericson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Lars Warren Ericson"
+
+repository:
+  role: substantive-development
+
+# MSC codes proposed from the paper's keywords (coherence, decision theory,
+# comparative probability, qualitative probability, non-Archimedean
+# probability, expectation, prevision, representation theorem):
+# 03B48 probability and inductive logic, 91B06 decision theory.
+classification:
+  arxiv: [math.LO]
+  msc2020: ["03B48", "91B06"]
+
+sources:
+  - title: "Comparative Expectations"
+    authors: ["Arthur Paul Pedersen"]
+    type: paper
+    year: 2014
+    journal: "Studia Logica"
+    volume: "102"
+    pages: "811-848"
+    doi: "10.1007/s11225-013-9539-7"
+    relationship: formalizes
+    author_endorsement: other
+    note: "Source manuscripts provided by the author; not reviewed by the author."
+  - title: "Strictly coherent preferences, no holds barred"
+    authors: ["Arthur Paul Pedersen"]
+    type: other
+    year: 2013
+    relationship: background
+    note: >-
+      Unpublished companion manuscript, cited by the paper for the proof of
+      Theorem 6.2, II implies III. Not used or checked here; that implication
+      is proved independently in this formalization.
+
+status:
+  scope: >-
+    All seventeen compared results of the paper are stated and proved, together
+    with the definitions they use. Observations:
+    (1) The paper's results formalize as stated; no errors were found in the paper.
+    (2) The paper implicitly assumes Omega nonempty; made explicit as [Nonempty Omega]
+    in Fact 2.3, Theorem 3.3 (2)-(3) and Theorem 6.2.
+    (3) Fact 2.2 is formalized without the boundedness assumption (more general);
+    the Fact 2.3 bound sets allow n = 0, which differs only when K is empty.
+    (4) Theorem 6.2, II implies III: deferred by the paper to Pedersen's companion
+    manuscript (2013); proved here independently via finite-dimensional lexicographic
+    K-linear functionals glued by an ultrafilter into the ultrapower Filter.Germ U R.
+    The Hahn-field power-series refinement (pp. 844-845) is not formalized.
+    (5) First pass by Gemini 4 Neon; repair and verification by Grok Bot (model-cards.md).
+    The first pass's errors were Gemini's, not the paper's: a sign error in the
+    Fact 2.3 (i)(b) proof, and Theorem 5.2 incomparability stated on the unrestricted
+    relation instead of the relation restricted to X.
+    (6) Source manuscripts provided by the author; not reviewed by the author.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ComparativeExpectations.fact_2_2"
+      file: "ComparativeExpectations/DeFinetti.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.fact_2_3_i_a"
+      file: "ComparativeExpectations/DeFinetti.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.fact_2_3_i_b"
+      file: "ComparativeExpectations/DeFinetti.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.fact_2_3_ii"
+      file: "ComparativeExpectations/DeFinetti.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.example_2_5"
+      file: "ComparativeExpectations/DeFinetti.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.proposition_3_1"
+      file: "ComparativeExpectations/Previsions.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.theorem_3_3_1"
+      file: "ComparativeExpectations/Previsions.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.theorem_3_3_2"
+      file: "ComparativeExpectations/Previsions.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.theorem_3_3_3"
+      file: "ComparativeExpectations/Previsions.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.proposition_3_4"
+      file: "ComparativeExpectations/Previsions.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.proposition_4_3"
+      file: "ComparativeExpectations/Expectations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.lemma_5_1"
+      file: "ComparativeExpectations/Fundamental.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.theorem_5_2"
+      file: "ComparativeExpectations/Fundamental.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.theorem_5_3"
+      file: "ComparativeExpectations/Fundamental.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.corollary_5_4"
+      file: "ComparativeExpectations/Fundamental.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.proposition_5_5"
+      file: "ComparativeExpectations/Fundamental.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "ComparativeExpectations.theorem_6_2"
+      file: "ComparativeExpectations/Representation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Google Gemini 4 Neon"
+      role: >-
+        First-pass translation of the paper into Lean 4 in a single pass, plus
+        the notes in formalization.md. The first pass did not compile.
+    - method: agent
+      models:
+        - "Grok Bot"
+      framework: "Grok Bot"
+      role: >-
+        Build setup, repair of the first pass, lint fixes, statement checks
+        against the paper, and the holes board and Palomar packaging, directed
+        by Lars Warren Ericson.
+    - method: manual
+      models: []
+      role: >-
+        Lars Warren Ericson directed and reviewed the work.
+  notes: >-
+    See model-cards.md.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Lars Warren Ericson"
+  notes: >-
+    Reviewed by Lars Warren Ericson; not an independent external review. The
+    paper's author has not reviewed the formalization. All theorems are checked
+    by the Lean kernel, and the compared theorems are checked against the
+    Challenge statements by Comparator.
+
+limitations:
+  - "The paper's author has not reviewed the formalization."
+  - "Nonempty Omega is an explicit hypothesis in Fact 2.3, Theorem 3.3 (2)-(3) and Theorem 6.2."
+  - "Fact 2.2 omits the paper's boundedness assumption (more general); the Fact 2.3 bound sets allow n = 0."
+  - "Theorem 6.2 III is represented in an ultrapower of R; the Hahn-field power-series refinement (pp. 844-845) is not formalized."

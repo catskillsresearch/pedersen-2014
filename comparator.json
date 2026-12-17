@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ComparativeExpectations.fact_2_2",
+    "ComparativeExpectations.fact_2_3_i_a",
+    "ComparativeExpectations.fact_2_3_i_b",
+    "ComparativeExpectations.fact_2_3_ii",
+    "ComparativeExpectations.example_2_5",
+    "ComparativeExpectations.proposition_3_1",
+    "ComparativeExpectations.theorem_3_3_1",
+    "ComparativeExpectations.theorem_3_3_2",
+    "ComparativeExpectations.theorem_3_3_3",
+    "ComparativeExpectations.proposition_3_4",
+    "ComparativeExpectations.proposition_4_3",
+    "ComparativeExpectations.lemma_5_1",
+    "ComparativeExpectations.theorem_5_2",
+    "ComparativeExpectations.theorem_5_3",
+    "ComparativeExpectations.corollary_5_4",
+    "ComparativeExpectations.proposition_5_5",
+    "ComparativeExpectations.theorem_6_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -25,3 +25,9 @@ __pycache__/
 /holes-axioms.json
 /holes-verified.json
 /holes-difficulty.json
+
+# vendored Palomar policy snapshot (as in aec)
+vendor/
+
+# Palomar preflight outputs
+.cache/
